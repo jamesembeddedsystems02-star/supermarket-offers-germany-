@@ -1,6 +1,8 @@
-# Supermarket Offers Germany
+# Supermarket Offers Germany — Angebote & Prospekte Android App
 
-Android app to check the current supermarket offers near you in Germany, in one place.
+German supermarket offers and weekly flyers in one Android app: PLZ-based source links, Aldi, Lidl, REWE and more, favorites, shopping lists and weekly reminders.
+
+**Deutsch:** Supermarkt-Angebote und Wochenprospekte nach Postleitzahl (PLZ) finden, Lieblingsmärkte speichern und eine Einkaufsliste verwalten. Die Angebote werden auf den offiziellen Webseiten der Anbieter geöffnet.
 
 ## What it does
 
