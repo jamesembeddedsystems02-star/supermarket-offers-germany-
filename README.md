@@ -44,11 +44,7 @@ Requirements: JDK 17 and the Android SDK (Android Studio installs both).
 
 ## Release a new version
 
-Bump `versionCode` / `versionName` in `app/build.gradle.kts`, then:
-
-```bash
-git tag v0.2.0 && git push origin v0.2.0
-```
+Bump `versionCode` / `versionName` in `app/build.gradle.kts` and push to `main`. The build job publishes (or updates) the release `v<versionName>` with the APK attached. Pushing a `v*` tag works too.
 
 ## Roadmap ideas
 
