@@ -28,7 +28,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       # Google Play upload key, from repository secrets (see play-store/PUBLISHING.md).
       # Skipped when the secrets are not set; builds are then debug-signed.
