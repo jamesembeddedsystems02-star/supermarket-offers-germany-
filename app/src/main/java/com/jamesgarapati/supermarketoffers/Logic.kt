@@ -86,13 +86,13 @@ object SourceFilter {
                 (it.region?.lowercase(Locale.ROOT)?.contains(q) ?: false)
         }
         val result = mutableListOf<SourceRow>()
-        val favMatches = matches.filter { it.name in favorites }
+        val favMatches = matches.filter { it.id in favorites }
         if (favMatches.isNotEmpty()) {
             result += SourceRow.Header(favoritesTitleRes)
             favMatches.mapTo(result) { SourceRow.Item(it, true) }
         }
         for (cat in Category.entries) {
-            val inCat = matches.filter { it.category == cat && it.name !in favorites }
+            val inCat = matches.filter { it.category == cat && it.id !in favorites }
             if (inCat.isNotEmpty()) {
                 result += SourceRow.Header(cat.titleRes)
                 inCat.mapTo(result) { SourceRow.Item(it, false) }

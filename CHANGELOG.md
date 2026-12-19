@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 – 2026-12-19
+Fixes from code review:
+- Reminder stays at Monday 08:00 across daylight-saving changes (self re-arming one-shot alarm) and is re-armed after clock or time-zone changes.
+- Reminder only turns on after notifications are allowed; warns if notifications are blocked in system settings; menu tick always matches.
+- Shopping list asks before deleting an item.
+- A postal code typed but not saved is used when opening a store; keyboard "Done" saves it.
+- No double "copied" message on Android 13+.
+- Favourites keyed by a stable store id, so renaming a store keeps them.
+
+Improvements:
+- Dark mode (follows system).
+- Shopping list moved to the action bar; larger disclaimer text; section headers marked as headings for screen readers.
+
 ## 1.0.0 – 2026-12-19
 - Production hardening: R8 code and resource shrinking, lint gate and unit tests in CI, Dependabot.
 - Location: modern single-fix API on Android 11+, 20-second timeout, asynchronous geocoding on Android 13+, postal codes validated.

@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -27,6 +26,8 @@ import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.Button
@@ -63,11 +64,15 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.save_plz).setOnClickListener {
             savePlz(plzInput.text.toString().trim())
         }
+        plzInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                savePlz(plzInput.text.toString().trim())
+                hideKeyboard()
+                true
+            } else false
+        }
         findViewById<Button>(R.id.use_location).setOnClickListener { useLocation() }
         findViewById<Button>(R.id.nearby_map).setOnClickListener { openNearbyMap() }
-        findViewById<Button>(R.id.shopping_list).setOnClickListener {
-            startActivity(Intent(this, ShoppingListActivity::class.java))
-        }
 
         adapter = SourceAdapter()
         val list = findViewById<ListView>(R.id.source_list)
@@ -102,9 +107,11 @@ class MainActivity : Activity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
         R.id.action_reminder -> {
-            val enable = !item.isChecked
-            item.isChecked = enable
-            setReminder(enable)
+            setReminder(!item.isChecked)
+            true
+        }
+        R.id.action_shopping_list -> {
+            startActivity(Intent(this, ShoppingListActivity::class.java))
             true
         }
         R.id.action_privacy -> {
@@ -118,10 +125,21 @@ class MainActivity : Activity() {
         if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
+            // Turn on only once the user allows notifications (see onRequestPermissionsResult).
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIFICATIONS)
+            return
         }
         Reminder.setEnabled(this, enable)
-        toast(getString(if (enable) R.string.reminder_on else R.string.reminder_off))
+        invalidateOptionsMenu()
+        toast(
+            getString(
+                when {
+                    !enable -> R.string.reminder_off
+                    Reminder.canNotify(this) -> R.string.reminder_on
+                    else -> R.string.notifications_blocked
+                }
+            )
+        )
     }
 
     // ---- Header -------------------------------------------------------------------
@@ -137,15 +155,15 @@ class MainActivity : Activity() {
         return getString(R.string.today_format, today.format(fmt), hint)
     }
 
-    private fun savePlz(plz: String) {
+    private fun savePlz(plz: String, quiet: Boolean = false) {
         if (!Plz.isValid(plz)) {
             toast(getString(R.string.invalid_plz))
             return
         }
         prefs.edit().putString(KEY_PLZ, plz).apply()
-        plzInput.setText(plz)
+        if (plzInput.text.toString() != plz) plzInput.setText(plz)
         updateStatus()
-        toast(getString(R.string.plz_saved, plz))
+        if (!quiet) toast(getString(R.string.plz_saved, plz))
     }
 
     private fun currentPlz(): String? = prefs.getString(KEY_PLZ, null)?.takeIf { it.isNotBlank() }
@@ -159,24 +177,34 @@ class MainActivity : Activity() {
     // ---- Sources ------------------------------------------------------------------
 
     private fun openSource(source: Source) {
+        // A valid code typed but not yet saved is what the user means: save it.
+        val typed = plzInput.text.toString().trim()
+        if (typed != currentPlz() && Plz.isValid(typed)) savePlz(typed, quiet = true)
+
         val plz = currentPlz()
         if (plz == null) {
             toast(getString(R.string.status_no_plz))
         } else {
             // Most sites ask for a postal code; put it on the clipboard so it can be pasted.
-            (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+            getSystemService(ClipboardManager::class.java)
                 .setPrimaryClip(ClipData.newPlainText("PLZ", plz))
-            toast(getString(R.string.plz_copied, plz))
+            // Android 13+ shows its own "copied" confirmation.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) toast(getString(R.string.plz_copied, plz))
         }
         Browser.open(this, source.url)
+    }
+
+    private fun hideKeyboard() {
+        getSystemService(InputMethodManager::class.java)
+            .hideSoftInputFromWindow(plzInput.windowToken, 0)
     }
 
     private fun favorites(): Set<String> = prefs.getStringSet(KEY_FAVORITES, emptySet()) ?: emptySet()
 
     private fun toggleFavorite(source: Source) {
         val favs = favorites().toMutableSet()
-        val added = favs.add(source.name)
-        if (!added) favs.remove(source.name)
+        val added = favs.add(source.id)
+        if (!added) favs.remove(source.id)
         prefs.edit().putStringSet(KEY_FAVORITES, favs).apply()
         adapter.refresh()
         toast(getString(if (added) R.string.fav_added else R.string.fav_removed, source.name))
@@ -311,7 +339,7 @@ class MainActivity : Activity() {
         val granted = grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED
         when (requestCode) {
             REQ_LOCATION -> if (granted) useLocation() else toast(getString(R.string.location_denied))
-            REQ_NOTIFICATIONS -> if (!granted) toast(getString(R.string.notifications_denied))
+            REQ_NOTIFICATIONS -> if (granted) setReminder(true) else toast(getString(R.string.notifications_denied))
         }
     }
 

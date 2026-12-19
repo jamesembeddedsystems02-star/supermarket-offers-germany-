@@ -51,4 +51,7 @@
     <string name="item_deleted">%1$s gelöscht</string>
     <string name="clear_done">Abgehakte entfernen</string>
     <string name="share_list">Liste teilen</string>
+    <string name="notifications_blocked">Erinnerung an, aber Benachrichtigungen für diese App sind in den Systemeinstellungen aus.</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_item_q">„%1$s“ löschen?</string>
 </resources>

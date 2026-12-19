@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAppearance="?android:attr/textAppearanceMedium"
-        android:textColor="@color/brand" />
+        android:textColor="@color/brand_text" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,6 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/plz_hint"
+            android:imeOptions="actionDone"
             android:importantForAutofill="no"
             android:inputType="number"
             android:maxLength="5" />
@@ -56,12 +57,6 @@
             android:layout_weight="1"
             android:text="@string/nearby_map" />
 
-        <Button
-            android:id="@+id/shopping_list"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/shopping_list" />
     </LinearLayout>
 
     <TextView
@@ -93,5 +88,5 @@
         android:layout_marginTop="8dp"
         android:text="@string/disclaimer"
         android:textAppearance="?android:attr/textAppearanceSmall"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 </LinearLayout>

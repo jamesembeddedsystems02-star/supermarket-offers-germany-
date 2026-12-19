@@ -87,6 +87,11 @@ class SourcesTest {
         assertEquals(names.size, names.toSet().size)
     }
 
+    @Test fun idsAreUnique() {
+        val ids = Sources.ALL.map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+    }
+
     @Test fun urlsAreHttps() {
         Sources.ALL.forEach { assertTrue(it.url, it.url.startsWith("https://")) }
     }
@@ -109,6 +114,12 @@ class SourceFilterTest {
         assertEquals(SourceRow.Header(favTitle), rows[0])
         assertEquals(listOf("Lidl", "REWE"), rows.drop(1).take(2).map { (it as SourceRow.Item).source.name })
         assertEquals(1, rows.count { it is SourceRow.Item && it.source.name == "Lidl" })
+    }
+
+    @Test fun favouritesMatchById() {
+        val renamed = Sources.ALL.map { if (it.name == "Lidl") it.copy(name = "Lidl Deutschland", id = "Lidl") else it }
+        val rows = SourceFilter.rows(renamed, "", setOf("Lidl"), favTitle)
+        assertEquals("Lidl Deutschland", (rows[1] as SourceRow.Item).source.name)
     }
 
     @Test fun queryMatchesNameAndRegionCaseInsensitive() {

@@ -1,6 +1,7 @@
 package com.jamesgarapati.supermarketoffers
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
@@ -61,11 +62,23 @@ class ShoppingListActivity : Activity() {
             save()
         }
         list.setOnItemLongClickListener { _, _, position, _ ->
-            val removed = entries.removeAt(position)
-            save(); render()
-            Toast.makeText(this, getString(R.string.item_deleted, removed.text), Toast.LENGTH_SHORT).show()
+            confirmDelete(position)
             true
         }
+    }
+
+    private fun confirmDelete(position: Int) {
+        val entry = entries.getOrNull(position) ?: return
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.delete_item_q, entry.text))
+            .setPositiveButton(R.string.delete) { _, _ ->
+                if (entries.remove(entry)) {
+                    save(); render()
+                    Toast.makeText(this, getString(R.string.item_deleted, entry.text), Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun render() {

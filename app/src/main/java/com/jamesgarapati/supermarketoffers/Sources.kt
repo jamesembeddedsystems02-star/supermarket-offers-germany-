@@ -21,6 +21,11 @@ data class Source(
     val url: String,
     /** Where the chain has stores, if not nationwide. Place names, same in every language. */
     val region: String? = null,
+    /**
+     * Stable key for saved favourites. Defaults to [name]; if you ever rename a store,
+     * set id to the OLD name so users keep their favourites.
+     */
+    val id: String = name,
 )
 
 object Sources {

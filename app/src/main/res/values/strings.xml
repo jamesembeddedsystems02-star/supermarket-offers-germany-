@@ -54,4 +54,7 @@
     <string name="share_list">Share list</string>
     <string name="star_on" translatable="false">★</string>
     <string name="star_off" translatable="false">☆</string>
+    <string name="notifications_blocked">Reminder on, but notifications for this app are turned off in system settings.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_item_q">Delete “%1$s”?</string>
 </resources>

@@ -17,8 +17,12 @@ import java.time.ZoneId
 
 /**
  * Optional weekly reminder: a notification on Monday morning when the new weekly
- * offers start. Uses an inexact repeating alarm (no exact-alarm permission needed)
- * and is rescheduled after the phone restarts.
+ * offers start.
+ *
+ * Uses a one-shot inexact alarm that re-arms itself for the following Monday each
+ * time it fires. Unlike a fixed 7-day repeat, this stays at 08:00 local time across
+ * daylight-saving changes. Re-armed after reboot, app update and clock/time-zone
+ * changes. No exact-alarm permission is needed.
  */
 object Reminder {
     private const val KEY_ENABLED = "reminder_enabled"
@@ -33,7 +37,28 @@ object Reminder {
     fun setEnabled(context: Context, enabled: Boolean) {
         context.getSharedPreferences(MainActivity.PREFS, Context.MODE_PRIVATE)
             .edit().putBoolean(KEY_ENABLED, enabled).apply()
-        if (enabled) schedule(context) else cancel(context)
+        if (enabled) {
+            createChannel(context) // so the user can adjust it in system settings right away
+            schedule(context)
+        } else {
+            cancel(context)
+        }
+    }
+
+    /** True if Android will actually show our notifications. */
+    fun canNotify(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return false
+        return context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+    }
+
+    private fun createChannel(context: Context) {
+        context.getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT
+            )
+        )
     }
 
     /** Re-arms the alarm if the user turned the reminder on (after app start or reboot). */
@@ -52,9 +77,8 @@ object Reminder {
         val next = ReminderSchedule.next(LocalDateTime.now(), REMINDER_TIME)
         val triggerAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val am = context.getSystemService(AlarmManager::class.java)
-        am.setInexactRepeating(
-            AlarmManager.RTC_WAKEUP, triggerAt, AlarmManager.INTERVAL_DAY * 7, alarmIntent(context)
-        )
+        // Replaces any pending alarm with the same PendingIntent.
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, alarmIntent(context))
     }
 
     private fun cancel(context: Context) {
@@ -62,16 +86,9 @@ object Reminder {
     }
 
     fun showNotification(context: Context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
-
+        if (!isEnabled(context) || !canNotify(context)) return
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(
-                CHANNEL_ID, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT
-            )
-        )
+        createChannel(context)
         val open = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
@@ -90,9 +107,14 @@ object Reminder {
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            ACTION_REMIND -> Reminder.showNotification(context)
-            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED ->
-                Reminder.ensureScheduled(context)
+            ACTION_REMIND -> {
+                Reminder.showNotification(context)
+                Reminder.ensureScheduled(context) // arm next Monday
+            }
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED -> Reminder.ensureScheduled(context)
         }
     }
 

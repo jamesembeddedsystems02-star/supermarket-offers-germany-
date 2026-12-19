@@ -5,6 +5,7 @@
     android:paddingTop="16dp"
     android:paddingBottom="4dp"
     android:textAllCaps="true"
-    android:textColor="@color/brand"
+    android:accessibilityHeading="true"
+    android:textColor="@color/brand_text"
     android:textSize="13sp"
     android:textStyle="bold" />
