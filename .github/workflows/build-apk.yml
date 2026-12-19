@@ -57,7 +57,7 @@ jobs:
 
       - name: Upload lint and test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reports
           path: |
@@ -84,18 +84,18 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab SupermarketOffersGermany.aab
 
       # Upload this with each Play release so crash reports are de-obfuscated.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: r8-mapping
           path: app/build/outputs/mapping/release/mapping.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SupermarketOffersGermany-apk
           path: SupermarketOffersGermany.apk
 
       # The .aab is what you upload to Google Play Console.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SupermarketOffersGermany-aab-for-google-play
           path: SupermarketOffersGermany.aab
