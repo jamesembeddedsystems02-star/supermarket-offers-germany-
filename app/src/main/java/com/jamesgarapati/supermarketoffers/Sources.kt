@@ -1,32 +1,73 @@
 package com.jamesgarapati.supermarketoffers
 
 /**
- * Offer sources shown in the app. Each one opens the publisher's own live page
- * inside the app, so no offer data is copied or redistributed.
+ * Offer sources shown in the app. Each one opens the publisher's own live page,
+ * so no offer data is copied or redistributed.
  * Edit this list to add, remove or re-point a source.
  */
+enum class Category(val titleRes: Int) {
+    PORTAL(R.string.cat_portal),
+    DISCOUNTER(R.string.cat_discounter),
+    SUPERMARKET(R.string.cat_supermarket),
+    HYPERMARKET(R.string.cat_hypermarket),
+    REGIONAL(R.string.cat_regional),
+    ORGANIC(R.string.cat_organic),
+    INTERNATIONAL(R.string.cat_international),
+}
+
 data class Source(
     val name: String,
-    val descriptionRes: Int,
+    val category: Category,
     val url: String,
+    /** Where the chain has stores, if not nationwide. Place names, same in every language. */
+    val region: String? = null,
 )
 
 object Sources {
     val ALL = listOf(
-        // Aggregators: all chains' flyers for a postal code in one place
-        Source("kaufDA", R.string.desc_aggregator, "https://www.kaufda.de/"),
-        Source("Marktguru", R.string.desc_aggregator, "https://www.marktguru.de/"),
-        Source("MeinProspekt", R.string.desc_aggregator, "https://www.meinprospekt.de/"),
+        // Flyer portals: every chain's flyer for a postal code in one place
+        Source("kaufDA", Category.PORTAL, "https://www.kaufda.de/"),
+        Source("Marktguru", Category.PORTAL, "https://www.marktguru.de/"),
+        Source("MeinProspekt", Category.PORTAL, "https://www.meinprospekt.de/supermaerkte"),
+        Source("Discounto", Category.PORTAL, "https://www.discounto.de/Supermarkt/Prospekte/"),
 
-        // Chains: their own weekly offers
-        Source("Lidl", R.string.desc_chain, "https://www.lidl.de/"),
-        Source("Aldi Nord", R.string.desc_chain, "https://www.aldi-nord.de/angebote.html"),
-        Source("Aldi Süd", R.string.desc_chain, "https://www.aldi-sued.de/"),
-        Source("REWE", R.string.desc_chain, "https://www.rewe.de/angebote/"),
-        Source("EDEKA", R.string.desc_chain, "https://www.edeka.de/eh/angebote.jsp"),
-        Source("Kaufland", R.string.desc_chain, "https://filiale.kaufland.de/angebote/aktuelle-woche.html"),
-        Source("Penny", R.string.desc_chain, "https://www.penny.de/angebote"),
-        Source("Netto Marken-Discount", R.string.desc_chain, "https://www.netto-online.de/"),
-        Source("Norma", R.string.desc_chain, "https://www.norma-online.de/"),
+        // Discounters
+        Source("Aldi Nord", Category.DISCOUNTER, "https://www.aldi-nord.de/angebote.html", "Nord, West & Ost"),
+        Source("Aldi Süd", Category.DISCOUNTER, "https://www.aldi-sued.de/", "Süd & West"),
+        Source("Lidl", Category.DISCOUNTER, "https://www.lidl.de/"),
+        Source("Netto Marken-Discount", Category.DISCOUNTER, "https://www.netto-online.de/"),
+        Source("Penny", Category.DISCOUNTER, "https://www.penny.de/angebote"),
+        Source("Norma", Category.DISCOUNTER, "https://www.norma-online.de/", "v. a. Süd & Ost"),
+
+        // Supermarkets (nationwide)
+        Source("REWE", Category.SUPERMARKET, "https://www.rewe.de/angebote/"),
+        Source("EDEKA", Category.SUPERMARKET, "https://www.edeka.de/eh/angebote.jsp"),
+        Source("nahkauf", Category.SUPERMARKET, "https://www.nahkauf.de/"),
+
+        // Hypermarkets / SB-Warenhäuser
+        Source("Kaufland", Category.HYPERMARKET, "https://filiale.kaufland.de/angebote/aktuelle-woche.html"),
+        Source("Globus", Category.HYPERMARKET, "https://www.globus.de/"),
+        Source("Marktkauf", Category.HYPERMARKET, "https://www.marktkauf.de/"),
+        Source("famila Nordost", Category.HYPERMARKET, "https://www.famila-nordost.de/", "Nord & Ost"),
+        Source("famila Nordwest", Category.HYPERMARKET, "https://www.famila-nordwest.de/", "Nordwest"),
+
+        // Regional chains
+        Source("HIT", Category.REGIONAL, "https://www.hit.de/", "West & Süd"),
+        Source("tegut", Category.REGIONAL, "https://www.tegut.com/", "Hessen, Thüringen, Bayern"),
+        Source("Combi", Category.REGIONAL, "https://www.combi.de/", "Niedersachsen & Nordwest"),
+        Source("Jibi", Category.REGIONAL, "https://www.jibi.de/", "Ostwestfalen"),
+        Source("Konsum Leipzig", Category.REGIONAL, "https://www.konsum-leipzig.de/", "Leipzig"),
+        Source("Simmel", Category.REGIONAL, "https://www.simmel.de/", "Sachsen & Bayern"),
+        Source("Feneberg", Category.REGIONAL, "https://www.feneberg.de/", "Allgäu & Schwaben"),
+        Source("V-Markt", Category.REGIONAL, "https://www.v-markt.de/", "Bayern"),
+        Source("AEZ", Category.REGIONAL, "https://www.aez.de/", "Raum München"),
+
+        // Organic supermarkets
+        Source("Alnatura", Category.ORGANIC, "https://www.alnatura.de/"),
+        Source("denn's Biomarkt", Category.ORGANIC, "https://www.denns-biomarkt.de/"),
+        Source("Bio Company", Category.ORGANIC, "https://www.biocompany.de/", "Berlin, Hamburg, Dresden, Potsdam"),
+
+        // International food
+        Source("Mix Markt", Category.INTERNATIONAL, "https://www.mixmarkt.eu/"),
     )
 }

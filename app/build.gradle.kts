@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         // Google Play needs a higher versionCode for every upload; CI passes the run number.
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = "0.2.0"
+        versionName = "0.3.0"
     }
 
     signingConfigs {

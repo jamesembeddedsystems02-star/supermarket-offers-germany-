@@ -6,9 +6,15 @@ Android app to check the current supermarket offers near you in Germany, in one 
 
 - Set your German postal code (PLZ), or tap **Use my location** to fill it in.
 - Shows today's date and where the weekly offer cycle is (new flyers usually start Monday).
-- One tap opens the live offers of:
-  - **Aggregators** (all chains for your area): kaufDA, Marktguru, MeinProspekt
-  - **Chains**: Lidl, Aldi Nord, Aldi Süd, REWE, EDEKA, Kaufland, Penny, Netto, Norma
+- One tap opens the live offers of 32 sources, grouped and searchable:
+  - **Flyer portals** (every store for your area): kaufDA, Marktguru, MeinProspekt, Discounto
+  - **Discounters**: Aldi Nord, Aldi Süd, Lidl, Netto Marken-Discount, Penny, Norma
+  - **Supermarkets**: REWE, EDEKA, nahkauf
+  - **Hypermarkets**: Kaufland, Globus, Marktkauf, famila Nordost, famila Nordwest
+  - **Regional**: HIT, tegut, Combi, Jibi, Konsum Leipzig, Simmel, Feneberg, V-Markt, AEZ
+  - **Organic**: Alnatura, denn's Biomarkt, Bio Company
+  - **International**: Mix Markt
+- Search box filters by store name or region.
 - Pages open inside the app. Your PLZ is copied to the clipboard so you can paste it when a site asks; sites remember your location afterwards.
 - **Stores on map** shows supermarkets around your PLZ in your maps app.
 - English and German UI (follows the phone language).

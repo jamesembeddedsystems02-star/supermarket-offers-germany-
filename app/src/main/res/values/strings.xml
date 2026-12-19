@@ -18,11 +18,19 @@
     <string name="location_denied">Location permission denied. Enter your postal code instead.</string>
     <string name="location_failed">Could not find your postal code. Enter it instead.</string>
     <string name="outside_germany">You appear to be outside Germany (%1$s). Enter a German postal code.</string>
-    <string name="desc_aggregator">All supermarket flyers for your area</string>
-    <string name="desc_chain">This chain\'s current offers</string>
     <string name="web_subtitle">PLZ %1$s (copied)</string>
     <string name="reload">Reload</string>
     <string name="open_in_browser">Open in browser</string>
     <string name="no_browser">No browser found</string>
     <string name="disclaimer">Offers are shown live from each publisher\'s own website. This app is not affiliated with any of them.</string>
+    <string name="search_hint">Search stores or regions…</string>
+    <string name="desc_nationwide">Nationwide</string>
+    <string name="desc_region">Regional: %1$s</string>
+    <string name="cat_portal">Flyer portals · all stores in your area</string>
+    <string name="cat_discounter">Discounters</string>
+    <string name="cat_supermarket">Supermarkets</string>
+    <string name="cat_hypermarket">Hypermarkets</string>
+    <string name="cat_regional">Regional supermarkets</string>
+    <string name="cat_organic">Organic supermarkets</string>
+    <string name="cat_international">International food</string>
 </resources>

@@ -14,6 +14,8 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
@@ -50,9 +52,17 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.use_location).setOnClickListener { useLocation() }
         findViewById<Button>(R.id.nearby_map).setOnClickListener { openNearbyMap() }
 
+        val adapter = SourceAdapter(this)
         val list = findViewById<ListView>(R.id.source_list)
-        list.adapter = SourceAdapter(this)
-        list.setOnItemClickListener { _, _, position, _ -> openSource(Sources.ALL[position]) }
+        list.adapter = adapter
+        list.setOnItemClickListener { _, _, position, _ ->
+            (adapter.getItem(position) as? Row.Item)?.let { openSource(it.source) }
+        }
+        findViewById<EditText>(R.id.search_input).addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) = adapter.filter(s?.toString().orEmpty())
+        })
 
         updateStatus()
     }
@@ -186,20 +196,59 @@ class MainActivity : Activity() {
 
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
 
-    // ---- List adapter ------------------------------------------------------------
+    // ---- List adapter: category headers + sources, with search ------------------
+
+    private sealed class Row {
+        data class Header(val category: Category) : Row()
+        data class Item(val source: Source) : Row()
+    }
 
     private class SourceAdapter(private val context: Context) : BaseAdapter() {
-        override fun getCount() = Sources.ALL.size
-        override fun getItem(position: Int) = Sources.ALL[position]
+        private var rows: List<Row> = build("")
+
+        fun filter(query: String) {
+            rows = build(query.trim())
+            notifyDataSetChanged()
+        }
+
+        private fun build(query: String): List<Row> {
+            val q = query.lowercase(Locale.getDefault())
+            val matches = Sources.ALL.filter {
+                q.isEmpty() || it.name.lowercase(Locale.getDefault()).contains(q) ||
+                    (it.region?.lowercase(Locale.getDefault())?.contains(q) ?: false)
+            }
+            return Category.values().flatMap { cat ->
+                val inCat = matches.filter { it.category == cat }
+                if (inCat.isEmpty()) emptyList()
+                else listOf(Row.Header(cat)) + inCat.map { Row.Item(it) }
+            }
+        }
+
+        override fun getCount() = rows.size
+        override fun getItem(position: Int): Any = rows[position]
         override fun getItemId(position: Int) = position.toLong()
+        override fun getViewTypeCount() = 2
+        override fun getItemViewType(position: Int) = if (rows[position] is Row.Header) 0 else 1
+        override fun isEnabled(position: Int) = rows[position] is Row.Item
+        override fun areAllItemsEnabled() = false
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val view = convertView ?: android.view.LayoutInflater.from(context)
-                .inflate(R.layout.item_source, parent, false)
-            val source = Sources.ALL[position]
-            view.findViewById<TextView>(R.id.source_name).text = source.name
-            view.findViewById<TextView>(R.id.source_desc).setText(source.descriptionRes)
-            return view
+            val inflater = android.view.LayoutInflater.from(context)
+            return when (val row = rows[position]) {
+                is Row.Header -> {
+                    val v = convertView ?: inflater.inflate(R.layout.item_header, parent, false)
+                    (v as TextView).setText(row.category.titleRes)
+                    v
+                }
+                is Row.Item -> {
+                    val v = convertView ?: inflater.inflate(R.layout.item_source, parent, false)
+                    v.findViewById<TextView>(R.id.source_name).text = row.source.name
+                    v.findViewById<TextView>(R.id.source_desc).text = row.source.region
+                        ?.let { context.getString(R.string.desc_region, it) }
+                        ?: context.getString(R.string.desc_nationwide)
+                    v
+                }
+            }
         }
     }
 

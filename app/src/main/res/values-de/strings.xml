@@ -17,11 +17,19 @@
     <string name="location_denied">Standortzugriff abgelehnt. Bitte PLZ eingeben.</string>
     <string name="location_failed">PLZ konnte nicht ermittelt werden. Bitte eingeben.</string>
     <string name="outside_germany">Du bist anscheinend nicht in Deutschland (%1$s). Bitte eine deutsche PLZ eingeben.</string>
-    <string name="desc_aggregator">Alle Prospekte für deine Region</string>
-    <string name="desc_chain">Aktuelle Angebote dieser Kette</string>
     <string name="web_subtitle">PLZ %1$s (kopiert)</string>
     <string name="reload">Neu laden</string>
     <string name="open_in_browser">Im Browser öffnen</string>
     <string name="no_browser">Kein Browser gefunden</string>
     <string name="disclaimer">Angebote werden live von den Webseiten der Anbieter angezeigt. Diese App ist mit keinem Anbieter verbunden.</string>
+    <string name="search_hint">Märkte oder Regionen suchen…</string>
+    <string name="desc_nationwide">Bundesweit</string>
+    <string name="desc_region">Regional: %1$s</string>
+    <string name="cat_portal">Prospekt-Portale · alle Märkte deiner Region</string>
+    <string name="cat_discounter">Discounter</string>
+    <string name="cat_supermarket">Supermärkte</string>
+    <string name="cat_hypermarket">SB-Warenhäuser</string>
+    <string name="cat_regional">Regionale Supermärkte</string>
+    <string name="cat_organic">Bio-Supermärkte</string>
+    <string name="cat_international">Internationale Lebensmittel</string>
 </resources>

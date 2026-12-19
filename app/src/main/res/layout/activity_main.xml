@@ -65,6 +65,15 @@
         android:layout_marginBottom="8dp"
         android:textAppearance="?android:attr/textAppearanceSmall" />
 
+    <EditText
+        android:id="@+id/search_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/search_hint"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLines="1" />
+
     <ListView
         android:id="@+id/source_list"
         android:layout_width="match_parent"
