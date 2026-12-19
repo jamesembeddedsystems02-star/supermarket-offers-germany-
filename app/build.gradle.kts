@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         // Google Play needs a higher versionCode for every upload; CI passes the run number.
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = "0.4.0"
+        versionName = "1.0.0"
     }
 
     signingConfigs {
@@ -35,7 +35,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8: shrink, optimise and obfuscate code; drop unused resources.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (hasUploadKey) signingConfigs.getByName("upload")
             else signingConfigs.getByName("debug")
         }
@@ -48,4 +51,18 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
+        // Dependency-version nags are handled by Dependabot, not the build.
+        disable += setOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable", "OldTargetApi")
+        htmlReport = true
+    }
+}
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+    // Real org.json for JVM unit tests (Android's copy is only a stub there).
+    testImplementation("org.json:json:20240303")
 }

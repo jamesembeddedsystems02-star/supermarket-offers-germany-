@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Supermarket Offers</string>
-    <string name="today_format">%1$s · %2$s</string>
+    <string name="today_format" translatable="false">%1$s · %2$s</string>
     <string name="hint_monday">new weekly offers start today</string>
     <string name="hint_weekday">this week\'s offers are running</string>
     <string name="hint_weekend">new offers start on Monday</string>
@@ -52,4 +52,6 @@
     <string name="item_deleted">%1$s deleted</string>
     <string name="clear_done">Remove ticked items</string>
     <string name="share_list">Share list</string>
+    <string name="star_on" translatable="false">★</string>
+    <string name="star_off" translatable="false">☆</string>
 </resources>

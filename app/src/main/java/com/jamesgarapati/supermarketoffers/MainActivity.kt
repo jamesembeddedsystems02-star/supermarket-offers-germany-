@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.location.Address
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
@@ -16,7 +17,10 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
@@ -30,6 +34,7 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
+import java.io.IOException
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -42,6 +47,7 @@ class MainActivity : Activity() {
     private lateinit var statusText: TextView
     private lateinit var adapter: SourceAdapter
     private var query = ""
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,10 +73,10 @@ class MainActivity : Activity() {
         val list = findViewById<ListView>(R.id.source_list)
         list.adapter = adapter
         list.setOnItemClickListener { _, _, position, _ ->
-            (adapter.getItem(position) as? Row.Item)?.let { openSource(it.source) }
+            (adapter.getItem(position) as? SourceRow.Item)?.let { openSource(it.source) }
         }
         list.setOnItemLongClickListener { _, _, position, _ ->
-            (adapter.getItem(position) as? Row.Item)?.let { toggleFavorite(it.source) }
+            (adapter.getItem(position) as? SourceRow.Item)?.let { toggleFavorite(it.source) }
             true
         }
         findViewById<EditText>(R.id.search_input).addTextChangedListener(object : TextWatcher {
@@ -132,7 +138,7 @@ class MainActivity : Activity() {
     }
 
     private fun savePlz(plz: String) {
-        if (!PLZ_REGEX.matches(plz)) {
+        if (!Plz.isValid(plz)) {
             toast(getString(R.string.invalid_plz))
             return
         }
@@ -193,64 +199,111 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQ_LOCATION)
             return
         }
-        val lm = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val lm = getSystemService(LocationManager::class.java)
         val providers = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
             .filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
         if (providers.isEmpty()) {
             toast(getString(R.string.location_off))
             return
         }
-        val last = providers
+        val recent = providers
             .mapNotNull { p -> runCatching { lm.getLastKnownLocation(p) }.getOrNull() }
             .maxByOrNull { it.time }
-        if (last != null && System.currentTimeMillis() - last.time < 30 * 60 * 1000) {
-            resolvePlz(last)
+            ?.takeIf { System.currentTimeMillis() - it.time < 30 * 60 * 1000 }
+        if (recent != null) {
+            resolvePlz(recent)
             return
         }
         statusText.text = getString(R.string.locating)
-        try {
-            @Suppress("DEPRECATION")
-            lm.requestSingleUpdate(providers.first(), object : LocationListener {
-                override fun onLocationChanged(location: Location) = resolvePlz(location)
-                @Deprecated("Deprecated in Java")
-                override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
-                override fun onProviderEnabled(provider: String) {}
-                override fun onProviderDisabled(provider: String) {}
-            }, Looper.getMainLooper())
-        } catch (e: SecurityException) {
-            toast(getString(R.string.location_failed))
-            updateStatus()
+        requestFreshLocation(lm, providers.first())
+    }
+
+    /** One fresh location fix, giving up after [LOCATION_TIMEOUT_MS]. */
+    private fun requestFreshLocation(lm: LocationManager, provider: String) {
+        val signal = CancellationSignal()
+        var delivered = false
+        val onResult: (Location?) -> Unit = { location ->
+            if (!delivered && !isDestroyed) {
+                delivered = true
+                mainHandler.removeCallbacksAndMessages(LOCATION_TIMEOUT_TOKEN)
+                if (location != null) resolvePlz(location) else locationFailed()
+            }
         }
+        mainHandler.postAtTime(
+            { signal.cancel(); onResult(null) },
+            LOCATION_TIMEOUT_TOKEN,
+            SystemClock.uptimeMillis() + LOCATION_TIMEOUT_MS
+        )
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                lm.getCurrentLocation(provider, signal, mainExecutor) { onResult(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                lm.requestSingleUpdate(provider, object : LocationListener {
+                    override fun onLocationChanged(location: Location) = onResult(location)
+                    @Deprecated("Deprecated in Java")
+                    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+                    override fun onProviderEnabled(provider: String) {}
+                    override fun onProviderDisabled(provider: String) = onResult(null)
+                }, Looper.getMainLooper())
+            }
+        } catch (e: SecurityException) {
+            onResult(null)
+        } catch (e: IllegalArgumentException) {
+            onResult(null) // provider vanished between check and request
+        }
+    }
+
+    private fun locationFailed() {
+        toast(getString(R.string.location_failed))
+        updateStatus()
     }
 
     private fun resolvePlz(location: Location) {
         if (!Geocoder.isPresent()) {
-            toast(getString(R.string.location_failed))
-            updateStatus()
+            locationFailed()
             return
         }
-        Thread {
-            val address = runCatching {
-                @Suppress("DEPRECATION")
-                Geocoder(this, Locale.GERMANY).getFromLocation(location.latitude, location.longitude, 1)
-                    ?.firstOrNull()
-            }.getOrNull()
-            runOnUiThread {
-                when {
-                    address == null -> {
-                        toast(getString(R.string.location_failed)); updateStatus()
-                    }
-                    address.countryCode != "DE" -> {
-                        toast(getString(R.string.outside_germany, address.countryName ?: address.countryCode ?: "?"))
-                        updateStatus()
-                    }
-                    address.postalCode.isNullOrBlank() -> {
-                        toast(getString(R.string.location_failed)); updateStatus()
-                    }
-                    else -> savePlz(address.postalCode)
+        val geocoder = Geocoder(this, Locale.GERMANY)
+        val onAddress: (Address?) -> Unit = { address ->
+            runOnUiThread { if (!isDestroyed) applyAddress(address) }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            geocoder.getFromLocation(location.latitude, location.longitude, 1, object : Geocoder.GeocodeListener {
+                override fun onGeocode(addresses: MutableList<Address>) = onAddress(addresses.firstOrNull())
+                override fun onError(errorMessage: String?) = onAddress(null)
+            })
+        } else {
+            Thread {
+                val address = try {
+                    @Suppress("DEPRECATION")
+                    geocoder.getFromLocation(location.latitude, location.longitude, 1)?.firstOrNull()
+                } catch (e: IOException) {
+                    null
+                } catch (e: IllegalArgumentException) {
+                    null
                 }
+                onAddress(address)
+            }.start()
+        }
+    }
+
+    private fun applyAddress(address: Address?) {
+        val plz = address?.postalCode
+        when {
+            address == null -> locationFailed()
+            address.countryCode != "DE" -> {
+                toast(getString(R.string.outside_germany, address.countryName ?: address.countryCode ?: "?"))
+                updateStatus()
             }
-        }.start()
+            plz.isNullOrBlank() || !Plz.isValid(plz) -> locationFailed()
+            else -> savePlz(plz.orEmpty())
+        }
+    }
+
+    override fun onDestroy() {
+        mainHandler.removeCallbacksAndMessages(LOCATION_TIMEOUT_TOKEN)
+        super.onDestroy()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -266,66 +319,40 @@ class MainActivity : Activity() {
 
     // ---- List adapter: favourites + category headers + sources, with search -------
 
-    private sealed class Row {
-        data class Header(val titleRes: Int) : Row()
-        data class Item(val source: Source, val favorite: Boolean) : Row()
-    }
-
     private inner class SourceAdapter : BaseAdapter() {
-        private var rows: List<Row> = build()
+        private var rows: List<SourceRow> = build()
 
         fun refresh() {
             rows = build()
             notifyDataSetChanged()
         }
 
-        private fun build(): List<Row> {
-            val q = query.lowercase(Locale.getDefault())
-            val favs = favorites()
-            val matches = Sources.ALL.filter {
-                q.isEmpty() || it.name.lowercase(Locale.getDefault()).contains(q) ||
-                    (it.region?.lowercase(Locale.getDefault())?.contains(q) ?: false)
-            }
-            val result = mutableListOf<Row>()
-            val favMatches = matches.filter { it.name in favs }
-            if (favMatches.isNotEmpty()) {
-                result += Row.Header(R.string.cat_favorites)
-                result += favMatches.map { Row.Item(it, true) }
-            }
-            for (cat in Category.entries) {
-                val inCat = matches.filter { it.category == cat && it.name !in favs }
-                if (inCat.isNotEmpty()) {
-                    result += Row.Header(cat.titleRes)
-                    result += inCat.map { Row.Item(it, false) }
-                }
-            }
-            return result
-        }
+        private fun build() = SourceFilter.rows(Sources.ALL, query, favorites(), R.string.cat_favorites)
 
         override fun getCount() = rows.size
         override fun getItem(position: Int): Any = rows[position]
         override fun getItemId(position: Int) = position.toLong()
         override fun getViewTypeCount() = 2
-        override fun getItemViewType(position: Int) = if (rows[position] is Row.Header) 0 else 1
-        override fun isEnabled(position: Int) = rows[position] is Row.Item
+        override fun getItemViewType(position: Int) = if (rows[position] is SourceRow.Header) 0 else 1
+        override fun isEnabled(position: Int) = rows[position] is SourceRow.Item
         override fun areAllItemsEnabled() = false
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val inflater = LayoutInflater.from(this@MainActivity)
             return when (val row = rows[position]) {
-                is Row.Header -> {
+                is SourceRow.Header -> {
                     val v = convertView ?: inflater.inflate(R.layout.item_header, parent, false)
                     (v as TextView).setText(row.titleRes)
                     v
                 }
-                is Row.Item -> {
+                is SourceRow.Item -> {
                     val v = convertView ?: inflater.inflate(R.layout.item_source, parent, false)
                     v.findViewById<TextView>(R.id.source_name).text = row.source.name
                     v.findViewById<TextView>(R.id.source_desc).text = row.source.region
                         ?.let { getString(R.string.desc_region, it) }
                         ?: getString(R.string.desc_nationwide)
                     val star = v.findViewById<TextView>(R.id.source_star)
-                    star.text = if (row.favorite) "★" else "☆"
+                    star.text = getString(if (row.favorite) R.string.star_on else R.string.star_off)
                     star.contentDescription = getString(
                         if (row.favorite) R.string.fav_remove_cd else R.string.fav_add_cd, row.source.name
                     )
@@ -342,7 +369,8 @@ class MainActivity : Activity() {
         private const val KEY_FAVORITES = "favorites"
         private const val REQ_LOCATION = 1
         private const val REQ_NOTIFICATIONS = 2
-        private val PLZ_REGEX = Regex("^\\d{5}$")
+        private const val LOCATION_TIMEOUT_MS = 20_000L
+        private val LOCATION_TIMEOUT_TOKEN = Any()
         private const val PRIVACY_URL =
             "https://github.com/jamesembeddedsystems02-star/supermarket-offers-germany-/blob/main/docs/privacy-policy.md"
     }

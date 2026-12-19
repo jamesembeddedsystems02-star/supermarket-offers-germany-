@@ -11,11 +11,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import java.time.DayOfWeek
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
-import java.time.temporal.TemporalAdjusters
 
 /**
  * Optional weekly reminder: a notification on Monday morning when the new weekly
@@ -51,9 +49,7 @@ object Reminder {
         )
 
     private fun schedule(context: Context) {
-        val now = LocalDateTime.now()
-        var next = now.with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY)).with(REMINDER_TIME)
-        if (!next.isAfter(now)) next = next.plusWeeks(1)
+        val next = ReminderSchedule.next(LocalDateTime.now(), REMINDER_TIME)
         val triggerAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val am = context.getSystemService(AlarmManager::class.java)
         am.setInexactRepeating(

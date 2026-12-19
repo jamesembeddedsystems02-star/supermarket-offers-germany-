@@ -13,8 +13,6 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
-import org.json.JSONArray
-import org.json.JSONObject
 
 /** Simple shopping list, saved on the device. Tap to tick off, long-press to delete. */
 class ShoppingListActivity : Activity() {
@@ -43,8 +41,8 @@ class ShoppingListActivity : Activity() {
 
         val input = findViewById<EditText>(R.id.item_input)
         val add = {
-            val text = input.text.toString().trim()
-            if (text.isNotEmpty()) {
+            val text = ShoppingListCodec.clean(input.text.toString())
+            if (text != null) {
                 entries.add(Entry(text, false))
                 input.setText("")
                 save(); render()
@@ -107,20 +105,13 @@ class ShoppingListActivity : Activity() {
     }
 
     private fun load() {
-        val raw = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE).getString(KEY_LIST, null) ?: return
-        runCatching {
-            val arr = JSONArray(raw)
-            for (i in 0 until arr.length()) {
-                val o = arr.getJSONObject(i)
-                entries.add(Entry(o.getString("t"), o.optBoolean("d")))
-            }
-        }
+        val raw = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE).getString(KEY_LIST, null)
+        ShoppingListCodec.decode(raw).mapTo(entries) { Entry(it.text, it.done) }
     }
 
     private fun save() {
-        val arr = JSONArray()
-        entries.forEach { arr.put(JSONObject().put("t", it.text).put("d", it.done)) }
-        getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE).edit().putString(KEY_LIST, arr.toString()).apply()
+        val encoded = ShoppingListCodec.encode(entries.map { ShoppingItem(it.text, it.done) })
+        getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE).edit().putString(KEY_LIST, encoded).apply()
     }
 
     companion object {
