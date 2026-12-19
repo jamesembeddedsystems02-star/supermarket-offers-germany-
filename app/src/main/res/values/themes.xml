@@ -3,6 +3,7 @@
     <color name="brand">#0B7A3E</color>
     <color name="brand_dark">#075A2D</color>
     <color name="icon_bg">#0B7A3E</color>
+    <color name="star">#E0A800</color>
 
     <style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">
         <item name="android:colorPrimary">@color/brand</item>

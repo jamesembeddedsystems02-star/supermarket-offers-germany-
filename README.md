@@ -15,7 +15,10 @@ Android app to check the current supermarket offers near you in Germany, in one 
   - **Organic**: Alnatura, denn's Biomarkt, Bio Company
   - **International**: Mix Markt
 - Search box filters by store name or region.
-- Pages open inside the app. Your PLZ is copied to the clipboard so you can paste it when a site asks; sites remember your location afterwards.
+- Offers open in your browser (as an in-app browser tab where supported). Your PLZ is copied to the clipboard so you can paste it when a site asks.
+- **Favourite stores**: tap ☆ (or long-press a store) to pin it to the top.
+- **Shopping list**: add items, tick them off in the store, share the list.
+- **Monday reminder** (menu): a notification when the new weekly offers start.
 - **Stores on map** shows supermarkets around your PLZ in your maps app.
 - English and German UI (follows the phone language).
 
@@ -45,7 +48,9 @@ Requirements: JDK 17 and the Android SDK (Android Studio installs both).
 |---|---|
 | `app/src/main/java/.../Sources.kt` | List of offer sources and their URLs — edit here to add or change one |
 | `app/src/main/java/.../MainActivity.kt` | Home screen: PLZ, location, source list |
-| `app/src/main/java/.../WebActivity.kt` | In-app viewer for a source's offer page |
+| `app/src/main/java/.../Browser.kt` | Opens a source in the user's browser / Custom Tab |
+| `app/src/main/java/.../ShoppingListActivity.kt` | Shopping list |
+| `app/src/main/java/.../Reminder.kt` | Monday reminder notification |
 | `.github/workflows/build-apk.yml` | Builds the APK on every push; publishes a release for `v*` tags |
 
 ## Release a new version
@@ -58,6 +63,4 @@ Everything for the Play Store lives in [`play-store/`](play-store/): the step-by
 
 ## Roadmap ideas
 
-- Favourite chains pinned to the top
-- Daily reminder notification
 - Real offer search across chains via a licensed data partner or affiliate feed

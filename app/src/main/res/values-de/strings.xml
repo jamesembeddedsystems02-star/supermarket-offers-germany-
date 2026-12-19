@@ -9,7 +9,7 @@
     <string name="use_location">Mein Standort</string>
     <string name="nearby_map">Märkte auf Karte</string>
     <string name="status_no_plz">Gib deine PLZ ein, um Angebote in deiner Nähe zu sehen.</string>
-    <string name="status_plz">Angebote bei %1$s. Tippe auf eine Quelle; deine PLZ wird kopiert, damit du sie auf der Seite einfügen kannst.</string>
+    <string name="status_plz">Angebote bei %1$s. Tippe auf einen Markt für seine Angebote; lange drücken oder ☆ für Favoriten.</string>
     <string name="invalid_plz">Bitte eine 5-stellige PLZ eingeben.</string>
     <string name="plz_saved">PLZ %1$s gespeichert</string>
     <string name="locating">Standort wird ermittelt…</string>
@@ -17,9 +17,6 @@
     <string name="location_denied">Standortzugriff abgelehnt. Bitte PLZ eingeben.</string>
     <string name="location_failed">PLZ konnte nicht ermittelt werden. Bitte eingeben.</string>
     <string name="outside_germany">Du bist anscheinend nicht in Deutschland (%1$s). Bitte eine deutsche PLZ eingeben.</string>
-    <string name="web_subtitle">PLZ %1$s (kopiert)</string>
-    <string name="reload">Neu laden</string>
-    <string name="open_in_browser">Im Browser öffnen</string>
     <string name="no_browser">Kein Browser gefunden</string>
     <string name="disclaimer">Angebote werden live von den Webseiten der Anbieter angezeigt. Diese App ist mit keinem Anbieter verbunden.</string>
     <string name="search_hint">Märkte oder Regionen suchen…</string>
@@ -32,4 +29,26 @@
     <string name="cat_regional">Regionale Supermärkte</string>
     <string name="cat_organic">Bio-Supermärkte</string>
     <string name="cat_international">Internationale Lebensmittel</string>
+    <string name="shopping_list">Einkaufsliste</string>
+    <string name="plz_copied">PLZ %1$s kopiert – einfügen, wenn die Seite danach fragt</string>
+    <string name="cat_favorites">★ Deine Favoriten</string>
+    <string name="fav_added">%1$s zu Favoriten hinzugefügt</string>
+    <string name="fav_removed">%1$s aus Favoriten entfernt</string>
+    <string name="fav_add_cd">%1$s zu Favoriten hinzufügen</string>
+    <string name="fav_remove_cd">%1$s aus Favoriten entfernen</string>
+    <string name="menu_reminder">Montags-Erinnerung an Angebote</string>
+    <string name="menu_privacy">Datenschutz</string>
+    <string name="reminder_on">Du wirst jeden Montagmorgen erinnert.</string>
+    <string name="reminder_off">Montags-Erinnerung ausgeschaltet.</string>
+    <string name="notifications_denied">Benachrichtigungen sind aus – die Erinnerung kann nicht angezeigt werden.</string>
+    <string name="channel_name">Wöchentliche Angebots-Erinnerung</string>
+    <string name="reminder_title">Neue Wochenangebote sind da</string>
+    <string name="reminder_text">Die Supermarkt-Angebote dieser Woche in deiner Nähe starten heute.</string>
+    <string name="item_hint">Artikel hinzufügen, z. B. Butter</string>
+    <string name="add">Hinzufügen</string>
+    <string name="list_empty_hint">Deine Liste ist leer. Trage ein, was du brauchst, und hake es im Laden ab. Lange drücken zum Löschen.</string>
+    <string name="list_empty">Nichts mehr auf der Liste.</string>
+    <string name="item_deleted">%1$s gelöscht</string>
+    <string name="clear_done">Abgehakte entfernen</string>
+    <string name="share_list">Liste teilen</string>
 </resources>

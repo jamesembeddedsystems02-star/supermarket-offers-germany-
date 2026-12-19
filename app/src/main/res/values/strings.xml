@@ -10,7 +10,7 @@
     <string name="use_location">Use my location</string>
     <string name="nearby_map">Stores on map</string>
     <string name="status_no_plz">Set your postal code to see offers near you.</string>
-    <string name="status_plz">Offers near %1$s. Tap a source; your PLZ is copied so you can paste it on the site.</string>
+    <string name="status_plz">Offers near %1$s. Tap a store to open its offers; long-press or tap ☆ to make it a favourite.</string>
     <string name="invalid_plz">Enter a 5-digit German postal code.</string>
     <string name="plz_saved">Postal code %1$s saved</string>
     <string name="locating">Finding your location…</string>
@@ -18,9 +18,6 @@
     <string name="location_denied">Location permission denied. Enter your postal code instead.</string>
     <string name="location_failed">Could not find your postal code. Enter it instead.</string>
     <string name="outside_germany">You appear to be outside Germany (%1$s). Enter a German postal code.</string>
-    <string name="web_subtitle">PLZ %1$s (copied)</string>
-    <string name="reload">Reload</string>
-    <string name="open_in_browser">Open in browser</string>
     <string name="no_browser">No browser found</string>
     <string name="disclaimer">Offers are shown live from each publisher\'s own website. This app is not affiliated with any of them.</string>
     <string name="search_hint">Search stores or regions…</string>
@@ -33,4 +30,26 @@
     <string name="cat_regional">Regional supermarkets</string>
     <string name="cat_organic">Organic supermarkets</string>
     <string name="cat_international">International food</string>
+    <string name="shopping_list">Shopping list</string>
+    <string name="plz_copied">PLZ %1$s copied – paste it if the site asks</string>
+    <string name="cat_favorites">★ Your favourites</string>
+    <string name="fav_added">%1$s added to favourites</string>
+    <string name="fav_removed">%1$s removed from favourites</string>
+    <string name="fav_add_cd">Add %1$s to favourites</string>
+    <string name="fav_remove_cd">Remove %1$s from favourites</string>
+    <string name="menu_reminder">Monday offers reminder</string>
+    <string name="menu_privacy">Privacy policy</string>
+    <string name="reminder_on">You\'ll get a reminder every Monday morning.</string>
+    <string name="reminder_off">Monday reminder turned off.</string>
+    <string name="notifications_denied">Notifications are off – the reminder can\'t be shown.</string>
+    <string name="channel_name">Weekly offers reminder</string>
+    <string name="reminder_title">New weekly offers are out</string>
+    <string name="reminder_text">This week\'s supermarket offers near you start today.</string>
+    <string name="item_hint">Add an item, e.g. butter</string>
+    <string name="add">Add</string>
+    <string name="list_empty_hint">Your list is empty. Add what you need, then tick items off in the store. Long-press an item to delete it.</string>
+    <string name="list_empty">Nothing left on the list.</string>
+    <string name="item_deleted">%1$s deleted</string>
+    <string name="clear_done">Remove ticked items</string>
+    <string name="share_list">Share list</string>
 </resources>

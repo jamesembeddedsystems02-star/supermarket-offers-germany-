@@ -1,6 +1,6 @@
 # Privacy Policy – Supermarket Offers Germany
 
-_Last updated: 19 December 2026_
+_Last updated: 19 December 2026 (v0.4)_
 
 This policy covers the Android app **Supermarket Offers Germany** ("Supermarkt Angebote", package `com.jamesgarapati.supermarketoffers`), published by James Garapati ("we").
 
@@ -15,17 +15,21 @@ This policy covers the Android app **Supermarket Offers Germany** ("Supermarkt A
 | Data | Why | Where it goes | Kept |
 |---|---|---|---|
 | Postal code (PLZ) you enter | Show offers for your area | Stored on your device only | Until you change it or uninstall the app |
+| Shopping list and favourite stores | Your own list and pinned stores | Stored on your device only | Until you delete them or uninstall the app |
+| Monday reminder setting | Show a weekly notification if you turn it on | Stored on your device only | Until you turn it off |
 | Approximate location (optional) | Fill in your postal code when you tap "Use my location" | Converted to a postal code by Android's built-in geocoding service, which may contact Google servers | Not stored by the app |
 
 The app does not collect your name, contacts, photos, files, device identifiers or any other personal data, and it does not sell or share data with anyone.
 
 ## Third-party websites
 
-When you open an offer source (for example a supermarket chain or a flyer portal), its own website is displayed. That website may set cookies, store your location setting and collect data under **its own privacy policy**, which we do not control. Please read the privacy policy of each website you use.
+When you open an offer source (for example a supermarket chain or a flyer portal), its own website opens in your browser. That website may set cookies, store your location setting and collect data under **its own privacy policy**, which we do not control. Please read the privacy policy of each website you use.
 
 ## Permissions
 
 - **Internet** – to load the offer websites.
+- **Notifications** – optional; only for the Monday reminder if you turn it on.
+- **Run at startup** – only to re-arm the Monday reminder after the phone restarts.
 - **Approximate location** – optional; only requested when you tap "Use my location". You can refuse it and type your postal code instead.
 
 ## Children

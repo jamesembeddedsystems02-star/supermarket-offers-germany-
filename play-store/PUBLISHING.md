@@ -60,9 +60,12 @@ All answers prepared in ✅ `data-safety-and-rating.md` (privacy policy URL, dat
 2. Wait 14 days with ≥12 testers opted in; fix feedback (push to `main` → new `.aab`).
 3. **Apply for production access**, answer the questionnaire, then promote the release to Production.
 
-## ⚠️ Policy risk to fix before submitting
-Google Play rejects apps whose primary purpose is showing other companies' websites in a WebView without the site owner's permission ("Webviews and Affiliate Spam" policy). Version 0.x is mostly that. Before submitting, the app should either:
-- open the sites in the user's browser / Chrome Custom Tabs instead of an embedded WebView, **and**
-- add its own core features (e.g. shopping list, favourite stores, weekly reminder notification, store finder with opening hours),
+## Webview policy ✅ (addressed in v0.4)
+Google Play rejects apps whose main purpose is showing other companies' websites inside a WebView without permission. Since v0.4 the app:
+- **does not embed any third-party website** – stores open in the user's own browser (Custom Tab where supported);
+- has **its own core features**: favourite stores, shopping list with sharing, Monday offers reminder, store finder on the map, searchable directory of 30+ chains.
 
-or have written permission / a data partnership with the sources. Also avoid retailer names or logos in the app title, icon and screenshots captions.
+Remaining tips for review:
+- Keep retailer names and logos **out of the app title, icon and screenshot captions** (the listing texts already do).
+- Screenshots should show the app's own screens: store directory with favourites, shopping list, reminder menu.
+- If a reviewer still flags it, reply that the app is a store directory + shopping list and links out to official sites, and consider adding a licensed offers feed later.

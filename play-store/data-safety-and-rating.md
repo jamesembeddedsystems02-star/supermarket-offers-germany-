@@ -38,7 +38,7 @@ All other data types (personal info, financial, messages, photos, files, contact
 - User interaction / user-generated content: **No**
 - Shares user location with other users: **No**
 - **Allows users to purchase digital goods: No**
-- **Unrestricted internet access / web browsing: Yes** – the app displays external websites
+- **Unrestricted internet access / web browsing: No** – websites open in the user's own browser, not inside the app
 
 Expected result: rated for all ages (USK 0 / PEGI 3), possibly with an "unrestricted internet" note.
 
