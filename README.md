@@ -1,1 +1,57 @@
-# supermarket-offers-germany-
+# Supermarket Offers Germany
+
+Android app to check the current supermarket offers near you in Germany, in one place.
+
+## What it does
+
+- Set your German postal code (PLZ), or tap **Use my location** to fill it in.
+- Shows today's date and where the weekly offer cycle is (new flyers usually start Monday).
+- One tap opens the live offers of:
+  - **Aggregators** (all chains for your area): kaufDA, Marktguru, MeinProspekt
+  - **Chains**: Lidl, Aldi Nord, Aldi Süd, REWE, EDEKA, Kaufland, Penny, Netto, Norma
+- Pages open inside the app. Your PLZ is copied to the clipboard so you can paste it when a site asks; sites remember your location afterwards.
+- **Stores on map** shows supermarkets around your PLZ in your maps app.
+- English and German UI (follows the phone language).
+
+Offers are always shown live from each publisher's own website. The app does not copy, store or redistribute any offer data.
+
+## Download the APK
+
+- **Latest release:** see [Releases](../../releases) and download `SupermarketOffersGermany.apk`.
+- **Latest build from `main`:** open the [Actions](../../actions) tab, pick the newest *Build APK* run and download the `SupermarketOffersGermany-apk` artifact.
+
+On the phone, allow "Install unknown apps" for your browser or file manager, then open the APK.
+
+> The APK is signed with a CI debug key, which changes between builds. If an update refuses to install, uninstall the old version first. Use your own keystore before publishing on Google Play.
+
+## Build locally
+
+Requirements: JDK 17 and the Android SDK (Android Studio installs both).
+
+```bash
+./gradlew :app:assembleRelease
+# -> app/build/outputs/apk/release/app-release.apk
+```
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `app/src/main/java/.../Sources.kt` | List of offer sources and their URLs — edit here to add or change one |
+| `app/src/main/java/.../MainActivity.kt` | Home screen: PLZ, location, source list |
+| `app/src/main/java/.../WebActivity.kt` | In-app viewer for a source's offer page |
+| `.github/workflows/build-apk.yml` | Builds the APK on every push; publishes a release for `v*` tags |
+
+## Release a new version
+
+Bump `versionCode` / `versionName` in `app/build.gradle.kts`, then:
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+## Roadmap ideas
+
+- Favourite chains pinned to the top
+- Daily reminder notification
+- Real offer search across chains via a licensed data partner or affiliate feed

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Supermarkt Angebote</string>
+    <string name="hint_monday">neue Wochenangebote ab heute</string>
+    <string name="hint_weekday">die Angebote dieser Woche laufen</string>
+    <string name="hint_weekend">neue Angebote ab Montag</string>
+    <string name="plz_hint">Postleitzahl (PLZ)</string>
+    <string name="save">Speichern</string>
+    <string name="use_location">Mein Standort</string>
+    <string name="nearby_map">Märkte auf Karte</string>
+    <string name="status_no_plz">Gib deine PLZ ein, um Angebote in deiner Nähe zu sehen.</string>
+    <string name="status_plz">Angebote bei %1$s. Tippe auf eine Quelle; deine PLZ wird kopiert, damit du sie auf der Seite einfügen kannst.</string>
+    <string name="invalid_plz">Bitte eine 5-stellige PLZ eingeben.</string>
+    <string name="plz_saved">PLZ %1$s gespeichert</string>
+    <string name="locating">Standort wird ermittelt…</string>
+    <string name="location_off">Standort ist aus. Bitte PLZ eingeben.</string>
+    <string name="location_denied">Standortzugriff abgelehnt. Bitte PLZ eingeben.</string>
+    <string name="location_failed">PLZ konnte nicht ermittelt werden. Bitte eingeben.</string>
+    <string name="outside_germany">Du bist anscheinend nicht in Deutschland (%1$s). Bitte eine deutsche PLZ eingeben.</string>
+    <string name="desc_aggregator">Alle Prospekte für deine Region</string>
+    <string name="desc_chain">Aktuelle Angebote dieser Kette</string>
+    <string name="web_subtitle">PLZ %1$s (kopiert)</string>
+    <string name="reload">Neu laden</string>
+    <string name="open_in_browser">Im Browser öffnen</string>
+    <string name="no_browser">Kein Browser gefunden</string>
+    <string name="disclaimer">Angebote werden live von den Webseiten der Anbieter angezeigt. Diese App ist mit keinem Anbieter verbunden.</string>
+</resources>

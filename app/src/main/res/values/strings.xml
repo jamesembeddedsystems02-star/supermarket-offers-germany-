@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Supermarket Offers</string>
+    <string name="today_format">%1$s · %2$s</string>
+    <string name="hint_monday">new weekly offers start today</string>
+    <string name="hint_weekday">this week\'s offers are running</string>
+    <string name="hint_weekend">new offers start on Monday</string>
+    <string name="plz_hint">German postal code (PLZ)</string>
+    <string name="save">Save</string>
+    <string name="use_location">Use my location</string>
+    <string name="nearby_map">Stores on map</string>
+    <string name="status_no_plz">Set your postal code to see offers near you.</string>
+    <string name="status_plz">Offers near %1$s. Tap a source; your PLZ is copied so you can paste it on the site.</string>
+    <string name="invalid_plz">Enter a 5-digit German postal code.</string>
+    <string name="plz_saved">Postal code %1$s saved</string>
+    <string name="locating">Finding your location…</string>
+    <string name="location_off">Location is turned off. Enter your postal code instead.</string>
+    <string name="location_denied">Location permission denied. Enter your postal code instead.</string>
+    <string name="location_failed">Could not find your postal code. Enter it instead.</string>
+    <string name="outside_germany">You appear to be outside Germany (%1$s). Enter a German postal code.</string>
+    <string name="desc_aggregator">All supermarket flyers for your area</string>
+    <string name="desc_chain">This chain\'s current offers</string>
+    <string name="web_subtitle">PLZ %1$s (copied)</string>
+    <string name="reload">Reload</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="no_browser">No browser found</string>
+    <string name="disclaimer">Offers are shown live from each publisher\'s own website. This app is not affiliated with any of them.</string>
+</resources>
