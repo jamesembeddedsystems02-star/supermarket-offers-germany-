@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 // Upload-key signing for Google Play. CI provides these from repository secrets
@@ -48,9 +47,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
+    // Kotlin's JVM target follows compileOptions (AGP built-in Kotlin).
 
     lint {
         abortOnError = true
@@ -64,5 +61,5 @@ android {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     // Real org.json for JVM unit tests (Android's copy is only a stub there).
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20261213")
 }
