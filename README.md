@@ -46,6 +46,10 @@ Requirements: JDK 17 and the Android SDK (Android Studio installs both).
 
 Bump `versionCode` / `versionName` in `app/build.gradle.kts` and push to `main`. The build job publishes (or updates) the release `v<versionName>` with the APK attached. Pushing a `v*` tag works too.
 
+## Google Play
+
+Everything for the Play Store lives in [`play-store/`](play-store/): the step-by-step [publishing checklist](play-store/PUBLISHING.md), German and English listing texts, Data safety and content-rating answers, and the icon and feature graphic. Privacy policy: [`docs/privacy-policy.md`](docs/privacy-policy.md).
+
 ## Roadmap ideas
 
 - Favourite chains pinned to the top

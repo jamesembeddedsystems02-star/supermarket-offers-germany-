@@ -8,7 +8,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -25,6 +28,8 @@ class WebActivity : Activity() {
 
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
+    // Held as Any so this class loads on Android versions without OnBackInvokedCallback.
+    private var backCallback: Any? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,6 +63,10 @@ class WebActivity : Activity() {
             displayZoomControls = false
         }
         webView.webViewClient = object : WebViewClient() {
+            override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+                updateBackHandling()
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val scheme = request.url.scheme ?: return true
                 if (scheme == "http" || scheme == "https") return false
@@ -103,6 +112,28 @@ class WebActivity : Activity() {
         else -> super.onOptionsItemSelected(item)
     }
 
+    /**
+     * Android 13+ with predictive back (always on when targeting Android 16) no longer
+     * calls onBackPressed(). Register a callback only while the page has history, so
+     * Back first steps back in the page and then leaves the screen.
+     */
+    private fun updateBackHandling() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val canGoBack = webView.canGoBack()
+        val current = backCallback
+        if (canGoBack && current == null) {
+            val cb = OnBackInvokedCallback { webView.goBack() }
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb
+            )
+            backCallback = cb
+        } else if (!canGoBack && current != null) {
+            onBackInvokedDispatcher.unregisterOnBackInvokedCallback(current as OnBackInvokedCallback)
+            backCallback = null
+        }
+    }
+
+    // Used on Android 12 and older.
     @Deprecated("Deprecated in Java")
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
