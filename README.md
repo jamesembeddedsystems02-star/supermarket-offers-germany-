@@ -33,6 +33,19 @@ On the phone, allow "Install unknown apps" for your browser or file manager, the
 
 > The APK is signed with a CI debug key, which changes between builds. If an update refuses to install, uninstall the old version first. Use your own keystore before publishing on Google Play.
 
+## Development
+
+```bash
+./gradlew :app:testReleaseUnitTest   # JVM unit tests (app/src/test)
+./gradlew :app:lintRelease           # Android lint (fails on errors)
+./gradlew :app:assembleRelease :app:bundleRelease
+```
+
+- Pure logic (postal-code validation, reminder schedule, shopping-list storage, store filtering) lives in `Logic.kt` and is unit-tested.
+- Release builds are shrunk and obfuscated with R8. CI uploads `mapping.txt` (artifact `r8-mapping`) – add it to each Play Console release so crash reports are readable.
+- CI runs lint and tests before building and publishing; Dependabot opens weekly update PRs for Gradle and Actions.
+- No third-party runtime libraries: the app uses only the Android framework.
+
 ## Build locally
 
 Requirements: JDK 17 and the Android SDK (Android Studio installs both).

@@ -1,6 +1,6 @@
 # Privacy Policy – Supermarket Offers Germany
 
-_Last updated: 19 December 2026 (v0.4)_
+_Last updated: 19 December 2026 (v1.0)_
 
 This policy covers the Android app **Supermarket Offers Germany** ("Supermarkt Angebote", package `com.jamesgarapati.supermarketoffers`), published by James Garapati ("we").
 
@@ -19,7 +19,7 @@ This policy covers the Android app **Supermarket Offers Germany** ("Supermarkt A
 | Monday reminder setting | Show a weekly notification if you turn it on | Stored on your device only | Until you turn it off |
 | Approximate location (optional) | Fill in your postal code when you tap "Use my location" | Converted to a postal code by Android's built-in geocoding service, which may contact Google servers | Not stored by the app |
 
-The app does not collect your name, contacts, photos, files, device identifiers or any other personal data, and it does not sell or share data with anyone.
+The app has no internet permission of its own: offer websites open in your browser. It does not collect your name, contacts, photos, files, device identifiers or any other personal data, and it does not sell or share data with anyone.
 
 ## Third-party websites
 
@@ -27,7 +27,6 @@ When you open an offer source (for example a supermarket chain or a flyer portal
 
 ## Permissions
 
-- **Internet** – to load the offer websites.
 - **Notifications** – optional; only for the Monday reminder if you turn it on.
 - **Run at startup** – only to re-arm the Monday reminder after the phone restarts.
 - **Approximate location** – optional; only requested when you tap "Use my location". You can refuse it and type your postal code instead.

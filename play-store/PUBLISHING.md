@@ -58,7 +58,8 @@ All answers prepared in ✅ `data-safety-and-rating.md` (privacy policy URL, dat
 ## 8. Release
 1. **Testing → Closed testing** → create track → upload the `.aab` → add tester emails → share the opt-in link.
 2. Wait 14 days with ≥12 testers opted in; fix feedback (push to `main` → new `.aab`).
-3. **Apply for production access**, answer the questionnaire, then promote the release to Production.
+3. With every release, upload the matching `mapping.txt` (CI artifact `r8-mapping`) under *App bundle explorer → Downloads → ReTrace mapping file*.
+4. **Apply for production access**, answer the questionnaire, then promote the release to Production.
 
 ## Webview policy ✅ (addressed in v0.4)
 Google Play rejects apps whose main purpose is showing other companies' websites inside a WebView without permission. Since v0.4 the app:

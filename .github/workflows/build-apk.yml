@@ -50,8 +50,6 @@ jobs:
           for attempt in 1 2 3; do
             ./gradlew :app:lintRelease :app:testReleaseUnitTest --no-daemon && break
             if [ "$attempt" = 3 ]; then exit 1; fi
-            # Retry only network hiccups (e.g. Maven Central 429), not real failures.
-            grep -q "Could not resolve\|Could not GET\|429" build-log.txt 2>/dev/null || true
             echo "Attempt $attempt failed, retrying in 30s…"; sleep 30
           done
 
