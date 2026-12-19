@@ -48,7 +48,7 @@ jobs:
         run: |
           chmod +x gradlew
           for attempt in 1 2 3; do
-            ./gradlew :app:lintRelease :app:testReleaseUnitTest --no-daemon && break
+            ./gradlew :app:lintRelease :app:testDebugUnitTest --no-daemon && break
             if [ "$attempt" = 3 ]; then exit 1; fi
             echo "Attempt $attempt failed, retrying in 30s…"; sleep 30
           done

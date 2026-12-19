@@ -36,7 +36,7 @@ On the phone, allow "Install unknown apps" for your browser or file manager, the
 ## Development
 
 ```bash
-./gradlew :app:testReleaseUnitTest   # JVM unit tests (app/src/test)
+./gradlew :app:testDebugUnitTest   # JVM unit tests (app/src/test)
 ./gradlew :app:lintRelease           # Android lint (fails on errors)
 ./gradlew :app:assembleRelease :app:bundleRelease
 ```
